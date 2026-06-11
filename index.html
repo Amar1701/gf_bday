@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A romantic birthday love-story website made with HTML, CSS, and JavaScript.">
+  <title>Happy Birthday My Love</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div id="sparkleField" class="sparkle-field"></div>
+    <div id="floatingHearts" class="floating-hearts"></div>
+    <div id="petalField" class="petal-field"></div>
+  </div>
+
+  <audio id="bgMusic" preload="none" loop>
+    <source src="music/Edd_Sheeran_-_Perfect_(mp3.pm).mp3" type="audio/mpeg">
+  </audio>
+
+  <header class="story-header" aria-label="Story controls">
+    <a href="#opening" class="brand-mark" aria-label="Back to opening">Our Story</a>
+    <div class="progress-track" aria-hidden="true">
+      <span id="scrollProgress"></span>
+    </div>
+    <div class="music-panel" aria-label="Music controls">
+      <button id="musicToggle" class="icon-button" type="button" aria-label="Play romantic music"
+        title="Play or pause music">
+        <span aria-hidden="true">♪</span>
+      </button>
+      <button id="muteToggle" class="icon-button" type="button" aria-label="Mute music" title="Mute music">
+        <span aria-hidden="true">♡</span>
+      </button>
+      <label class="volume-control" for="volumeSlider" aria-label="Music volume">
+        <input id="volumeSlider" type="range" min="0" max="1" value="0.55" step="0.01">
+      </label>
+    </div>
+  </header>
+
+  <nav id="sectionDots" class="section-dots" aria-label="Love story sections"></nav>
+
+  <main id="journey">
+    <section id="opening" class="story-section hero-section" data-title="Opening">
+      <div class="star-sky" aria-hidden="true"></div>
+      <div class="section-shell hero-shell">
+        <p class="kicker reveal">A little universe made for you</p>
+        <h1 class="hero-title reveal">Happy Birthday My Love <span aria-hidden="true">&#10084;&#65039;</span></h1>
+        <p class="hero-subtitle reveal">This is the story of us...</p>
+        <button id="beginJourney" class="primary-cta reveal" type="button">Begin Our Journey</button>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">
+        <span></span>
+      </div>
+    </section>
+
+    <section id="day-met" class="story-section chapter-section" data-title="The Day We Met">
+      <div class="section-shell split-shell">
+        <div class="photo-stack reveal" data-parallax="0.08">
+          <figure class="polaroid polaroid-main media-card" data-image="images/bus_meet.jpg" data-label="Our bus meets">
+            <figcaption>When destiny quietly smiled</figcaption>
+          </figure>
+          <figure class="polaroid polaroid-small media-card" data-image="images/meet_to_now.jpeg"
+            data-label="From the day we met to now">
+            <figcaption>That first little spark</figcaption>
+          </figure>
+        </div>
+        <div class="chapter-copy reveal">
+          <!-- <p class="kicker">Chapter 01 - Curiosity and Destiny</p> -->
+          <h2>The Day We Met</h2>
+          <div class="memory-meta" aria-label="Memory details">
+            <span>Date: The day everything changed</span>
+            <span>Location: Somewhere ordinary, somehow magical</span>
+          </div>
+          <p class="typewriter memory-text"
+            data-type="I did not know it then, but a normal day was quietly becoming one of the most important days of my life. You walked into the moment so naturally, and still somehow made everything feel different. I remember the curiosity, the tiny nervous smile, and the strange feeling that life had just started writing a better chapter for me.">
+          </p>
+          <div class="floating-timeline" aria-hidden="true">
+            <span>Before</span>
+            <i></i>
+            <span>Us</span>
+            <i></i>
+            <span>Forever</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="first-conversations" class="story-section chat-section" data-title="First Conversations">
+      <div class="section-shell chat-shell">
+        <div class="chapter-copy reveal">
+          <!-- <p class="kicker">Chapter 02 - Excitement</p> -->
+          <h2>First Conversations</h2>
+          <p>That first message had a magic of its own. A simple hello became the beginning of something I still smile
+            about.</p>
+        </div>
+        <div class="phone-frame reveal" aria-label="First conversation memories">
+          <div class="phone-header">
+            <span class="avatar media-card" data-image="images/chat.jpg" data-label="Chat"></span>
+            <div>
+              <strong>Sushmitha <3 </strong>
+                  <small>online in my heart</small>
+            </div>
+          </div>
+          <div id="chatStream" class="chat-stream"></div>
+          <div class="typing-row" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="falling-love" class="story-section warmth-section" data-title="Falling in Love">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <!-- <p class="kicker">Chapter 03 - Warmth</p> -->
+          <h2>Falling in Love</h2>
+          <p>It did not happen in one dramatic second. It happened softly - in your laugh, your care, your voice, the
+            way you made ordinary moments feel safe and bright.</p>
+        </div>
+        <div id="loveMasonry" class="masonry-grid reveal" aria-label="Falling in love photo memories"></div>
+      </div>
+    </section>
+
+    <section id="adventures" class="story-section adventure-section" data-title="Adventures">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <!-- <p class="kicker">Chapter 04 - Joy</p> -->
+          <h2>Our Adventures Together</h2>
+          <p>Every place became better because you were there. Even the little wrong turns became stories I want to
+            keep.</p>
+        </div>
+        <div id="adventureCards" class="adventure-grid reveal" aria-label="Interactive adventure cards"></div>
+      </div>
+    </section>
+
+    <section id="love-about-you" class="story-section love-cards-section" data-title="Things I Love">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <!-- <p class="kicker">Chapter 05 - Admiration</p> -->
+          <h2>Things I Love About You</h2>
+          <p>Some are big. Some are tiny. All of them make you wonderfully, beautifully you.</p>
+        </div>
+        <div id="loveCards" class="love-card-cloud reveal" aria-label="Things I love about you"></div>
+      </div>
+    </section>
+
+    <section id="timeline" class="story-section timeline-section" data-title="Timeline">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <!-- <p class="kicker">Chapter 06 - Journey</p> -->
+          <h2>Timeline of Our Love Story</h2>
+          <p>From the first hello to today, every step has become a part of my favorite journey.</p>
+        </div>
+        <div id="timelineEvents" class="timeline" aria-label="Animated relationship timeline"></div>
+      </div>
+    </section>
+
+    <section id="birthday-wishes" class="story-section wish-section" data-title="Birthday Wishes">
+      <div class="section-shell narrow-shell">
+        <div class="wish-card reveal">
+          <!-- <p class="kicker">Chapter 07 - Love</p> -->
+          <h2>My Birthday Wish For You</h2>
+          <p id="birthdayMessage" class="birthday-message"
+            data-message="Happy birthday, my love. I hope today reminds you of how deeply you are loved, how beautifully you are seen, and how much happiness you bring into my life just by being yourself. I hope this year gives you soft mornings, loud laughter, peaceful nights, brave dreams, and every little thing your heart has been quietly wishing for. You are my favorite person, my safest place, my happiest thought, and the most precious part of my every day. I love you more than these words can hold, and I will keep choosing you in every chapter ahead.">
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reasons-special" class="story-section counters-section" data-title="Reasons">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <!-- <p class="kicker">Chapter 08 - Gratitude</p> -->
+          <h2>Reasons Why You Are Special</h2>
+          <p>Some things cannot be counted, but I tried anyway.</p>
+        </div>
+        <div class="counter-grid reveal" aria-label="Animated love counters">
+          <article class="counter-card" data-target="1000" data-suffix="+">
+            <span class="counter-number">0</span>
+            <p>Smiles you have given me</p>
+          </article>
+          <article class="counter-card" data-target="365" data-suffix="+">
+            <span class="counter-number">0</span>
+            <p>Days made warmer by you</p>
+          </article>
+          <article class="counter-card" data-target="999" data-suffix="+">
+            <span class="counter-number">0</span>
+            <p>Little moments I replay</p>
+          </article>
+          <article class="counter-card infinite-counter" data-target="0" data-final="&#8734;">
+            <span class="counter-number">0</span>
+            <p>Reasons to love you</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="future-dreams" class="story-section dreams-section" data-title="Future Dreams">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <!-- <p class="kicker">Chapter 09 - Hope</p> -->
+          <h2>Future Dreams Together</h2>
+          <p>The best part is that our story still has so many pages waiting for us.</p>
+        </div>
+        <div id="dreamCards" class="dream-grid reveal" aria-label="Future dream cards"></div>
+      </div>
+    </section>
+
+    <section id="final-surprise" class="story-section final-surprise-section" data-title="Surprise">
+      <div class="section-shell split-shell">
+        <div class="dramatic-photo media-card reveal" data-image="images/fav.jpeg" data-label="Our favorite photo"
+          data-parallax="0.06"></div>
+        <div class="chapter-copy reveal">
+          <!-- <p class="kicker">Chapter 10 - Deep Love</p> -->
+          <h2>Our story is my favorite story.</h2>
+          <p>Not because every page is perfect, but because every page has you in it. You make the simple parts glow,
+            the difficult parts softer, and the future feel like somewhere I want to run toward.</p>
+          <div class="heartbeat" aria-hidden="true">&#10084;&#65039;</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="forever" class="story-section forever-section" data-title="Forever">
+      <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+      <div class="section-shell forever-shell">
+        <p class="kicker reveal">One last question</p>
+        <h2 class="forever-question reveal">Will you continue writing this beautiful story with me forever? <span
+            aria-hidden="true">&#10084;&#65039;</span></h2>
+        <button id="foreverButton" class="forever-heart reveal" type="button" aria-label="Say forever">
+          <span aria-hidden="true">&#10084;&#65039;</span>
+        </button>
+        <p class="forever-note reveal">I choose you today, tomorrow, and in every little forever we get to build.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
